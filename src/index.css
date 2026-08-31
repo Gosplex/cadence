@@ -1,0 +1,408 @@
+@import 'tailwindcss';
+
+/* ==================================================================== */
+/* Cadence — design tokens                                              */
+/*                                                                      */
+/* Umber on warm neutrals. One brand colour doing the work, quiet        */
+/* chrome, subtle 1px borders, typography carrying the hierarchy.        */
+/*                                                                      */
+/* Two rules from the brief survive and are load-bearing:                */
+/*   1. No red anywhere. Attention is amber; the hard-onset band is       */
+/*      clay. Marking a person's own speech in the colour of an error    */
+/*      is a statement about the person.                                 */
+/*   2. Nothing celebratory fires for fluency — only for effort.          */
+/* ==================================================================== */
+
+@theme {
+  /* --- Brand: umber ------------------------------------------------ */
+  --color-umber-50: #fbf6f2;
+  --color-umber-100: #f5e9df;
+  --color-umber-200: #ead4c0;
+  --color-umber-300: #d9b596;
+  --color-umber-400: #c48e66;
+  --color-umber-500: #a9663c;
+  --color-umber-600: #8e502c;
+  --color-umber-700: #723e24;
+  --color-umber-800: #573020;
+  --color-umber-900: #3b2015;
+  --color-umber-950: #23130c;
+
+  /* --- Warm neutrals ----------------------------------------------- */
+  --color-sand-50: #faf8f6;
+  --color-sand-100: #f4f1ec;
+  --color-sand-200: #e8e2da;
+  --color-sand-300: #d5ccc0;
+  --color-sand-400: #a89d8e;
+  --color-sand-500: #7b7163;
+  --color-sand-600: #5b5348;
+  --color-sand-700: #423b32;
+  --color-sand-800: #2a241d;
+  --color-sand-900: #191510;
+  --color-sand-950: #100d09;
+
+  /* --- Data accents. No red in this list, by design. ---------------- */
+  --color-jade-100: #dcf1e9;
+  --color-jade-500: #2f9e7f;
+  --color-jade-600: #248066;
+  --color-steel-100: #dfe9f3;
+  --color-steel-500: #5c7c9e;
+  --color-steel-600: #4a6784;
+  --color-clay-100: #fbe4d6;
+  --color-clay-500: #c4703c;
+  --color-clay-600: #a45a2e;
+  --color-amber-100: #fbeed2;
+  --color-amber-500: #dfa23a;
+  --color-amber-600: #b9812a;
+
+  /* --- Type -------------------------------------------------------- */
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: 'Plus Jakarta Sans Variable', 'Inter Variable', ui-sans-serif, system-ui,
+    sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* --- Radii ------------------------------------------------------- */
+  --radius-card: 14px;
+  --radius-panel: 18px;
+
+  /* --- Elevation. Warm-tinted, never neutral grey. ------------------ */
+  --shadow-xs: 0 1px 2px rgba(59, 32, 21, 0.05);
+  --shadow-card: 0 1px 2px rgba(59, 32, 21, 0.04), 0 8px 24px -16px rgba(59, 32, 21, 0.22);
+  --shadow-lift: 0 2px 4px rgba(59, 32, 21, 0.05), 0 18px 40px -20px rgba(59, 32, 21, 0.32);
+  --shadow-pop: 0 24px 64px -28px rgba(59, 32, 21, 0.45);
+
+  /* --- Motion ------------------------------------------------------ */
+  --ease-spring: cubic-bezier(0.22, 1.2, 0.36, 1);
+  --ease-quiet: cubic-bezier(0.22, 0.8, 0.3, 1);
+
+  --animate-rise: rise 0.55s var(--ease-quiet) both;
+  --animate-fade: fade 0.4s var(--ease-quiet) both;
+  --animate-pop-in: pop-in 0.5s var(--ease-spring) both;
+  --animate-sheen: sheen 2.4s var(--ease-quiet) infinite;
+  --animate-breathe: breathe 3.4s ease-in-out infinite;
+  --animate-drop: drop linear forwards;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: scale(0.86);
+    }
+  }
+
+  @keyframes sheen {
+    0% {
+      transform: translateX(-120%);
+    }
+    60%,
+    100% {
+      transform: translateX(220%);
+    }
+  }
+
+  @keyframes breathe {
+    50% {
+      opacity: 0.45;
+    }
+  }
+
+  @keyframes drop {
+    to {
+      transform: translateY(110vh) rotate(var(--spin));
+      opacity: 0;
+    }
+  }
+}
+
+/* ==================================================================== */
+/* Base                                                                 */
+/* ==================================================================== */
+
+@layer base {
+  * {
+    border-color: var(--color-sand-200);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-sand-100);
+    color: var(--color-sand-900);
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: 'cv05' 1, 'ss03' 1;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.022em;
+  }
+
+  ::selection {
+    background: var(--color-umber-200);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-umber-500);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  /* Scrollbars, so the dark surfaces do not get a bright system bar. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-sand-300) transparent;
+  }
+}
+
+/* ==================================================================== */
+/* Components                                                           */
+/* ==================================================================== */
+
+@layer components {
+  /* --- Buttons ----------------------------------------------------- */
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full font-semibold
+      whitespace-nowrap transition-all duration-200 select-none
+      disabled:pointer-events-none disabled:opacity-45;
+    font-family: var(--font-display);
+    letter-spacing: -0.012em;
+    padding: 0.6rem 1.1rem;
+    font-size: 0.875rem;
+  }
+
+  .btn-primary {
+    @apply text-white;
+    background: linear-gradient(
+      180deg,
+      var(--color-umber-500) 0%,
+      var(--color-umber-600) 100%
+    );
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      0 1px 2px rgba(59, 32, 21, 0.2),
+      0 10px 22px -12px rgba(142, 80, 44, 0.9);
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(180deg, var(--color-umber-400), var(--color-umber-500));
+  }
+
+  .btn-primary:active {
+    transform: translateY(1px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      0 1px 2px rgba(59, 32, 21, 0.24);
+  }
+
+  .btn-secondary {
+    @apply bg-white text-sand-800 shadow-xs;
+    border: 1px solid var(--color-sand-200);
+  }
+
+  .btn-secondary:hover {
+    @apply bg-sand-50 border-sand-300;
+  }
+
+  .btn-ghost {
+    @apply text-sand-600 bg-transparent;
+  }
+
+  .btn-ghost:hover {
+    @apply bg-sand-200/60 text-sand-900;
+  }
+
+  .btn-lg {
+    padding: 0.8rem 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  .btn-sm {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8125rem;
+  }
+
+  /* --- Surfaces ---------------------------------------------------- */
+
+  .card {
+    @apply bg-white rounded-card shadow-card;
+    border: 1px solid var(--color-sand-200);
+  }
+
+  .panel {
+    @apply bg-white rounded-panel shadow-card overflow-hidden;
+    border: 1px solid var(--color-sand-200);
+  }
+
+  .card-head {
+    @apply flex items-center gap-2.5 px-5 py-3.5;
+    border-bottom: 1px solid var(--color-sand-200);
+  }
+
+  .card-title {
+    @apply text-[13.5px] font-semibold text-sand-800;
+    font-family: var(--font-display);
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-bold uppercase text-sand-400;
+    letter-spacing: 0.1em;
+  }
+
+  .stat-num {
+    font-family: var(--font-display);
+    @apply text-[30px] font-extrabold text-sand-900 leading-none;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* --- Chips ------------------------------------------------------- */
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px]
+      font-medium text-sand-600 bg-white transition-all duration-200;
+    border: 1px solid var(--color-sand-200);
+  }
+
+  .chip:hover {
+    @apply border-sand-300 text-sand-900;
+  }
+
+  .chip[aria-pressed='true'] {
+    @apply bg-umber-500 text-white border-transparent;
+    box-shadow: 0 6px 16px -10px rgba(142, 80, 44, 0.9);
+  }
+
+  /* --- Sidebar ----------------------------------------------------- */
+
+  .side-link {
+    @apply relative flex w-full items-center gap-3 rounded-[10px] px-3 py-2.5
+      text-[13.5px] font-medium text-sand-400 transition-all duration-200;
+  }
+
+  .side-link:hover {
+    @apply bg-white/6 text-sand-100;
+  }
+
+  .side-link[aria-current='page'] {
+    @apply bg-white/10 text-white;
+  }
+
+  .side-link[aria-current='page']::before {
+    content: '';
+    @apply absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full;
+    background: var(--color-umber-400);
+  }
+
+  /* --- Passage ----------------------------------------------------- */
+
+  .word {
+    @apply rounded-[5px] transition-colors duration-200;
+    padding: 1px 0;
+  }
+
+  .word--past {
+    @apply text-sand-400;
+  }
+
+  .word--now {
+    background: var(--color-amber-100);
+    box-shadow: 0 0 0 4px var(--color-amber-100);
+    border-radius: 3px;
+  }
+
+  .word--hard {
+    box-shadow: inset 0 -2px 0 var(--color-clay-500);
+  }
+
+  .word--moderate {
+    box-shadow: inset 0 -2px 0 var(--color-steel-500);
+  }
+
+  .word--easy {
+    box-shadow: inset 0 -2px 0 var(--color-jade-500);
+  }
+
+  .word--blocked {
+    background: var(--color-amber-100);
+  }
+}
+
+/* ==================================================================== */
+/* Utilities                                                            */
+/* ==================================================================== */
+
+@layer utilities {
+  /* Focus mode inverts the reading surface. Scoped overrides rather
+     than a second component set, so the two states cannot drift. */
+  .night .word--past {
+    color: rgba(255, 255, 255, 0.32);
+  }
+
+  .night .word--now {
+    background: var(--color-amber-500);
+    color: var(--color-sand-950);
+    box-shadow: 0 0 0 4px var(--color-amber-500);
+  }
+
+  .grid-noise {
+    background-image:
+      linear-gradient(var(--color-sand-200) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-sand-200) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 20%, transparent 78%);
+  }
+
+  .stagger > * {
+    animation: rise 0.55s var(--ease-quiet) both;
+  }
+
+  .stagger > *:nth-child(1) { animation-delay: 0ms; }
+  .stagger > *:nth-child(2) { animation-delay: 60ms; }
+  .stagger > *:nth-child(3) { animation-delay: 120ms; }
+  .stagger > *:nth-child(4) { animation-delay: 180ms; }
+  .stagger > *:nth-child(5) { animation-delay: 240ms; }
+  .stagger > *:nth-child(6) { animation-delay: 300ms; }
+  .stagger > *:nth-child(7) { animation-delay: 360ms; }
+  .stagger > *:nth-child(8) { animation-delay: 420ms; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@keyframes countdown {
+  to {
+    stroke-dashoffset: 0;
+  }
+}

@@ -1,0 +1,169 @@
+[
+  {
+    "id": "l1-warmup",
+    "level": 1,
+    "title": "Warm-up words",
+    "blurb": "Ten easy words. Leave a real gap between each one.",
+    "text": "Morning. Water. Yellow. Melon. Willow. Lemon. Wander. Nine. Rain. Money.",
+    "targetPaceRange": [1.2, 2.6],
+    "phoneticFocus": ["sonorant-initial"]
+  },
+  {
+    "id": "l1-open",
+    "level": 1,
+    "title": "Open sounds",
+    "blurb": "Vowel and nasal beginnings. Let the sound start before the word does.",
+    "text": "Meadow. Ocean. Even. Away. Under. Any. Onion. Weather. Only. Elbow.",
+    "targetPaceRange": [1.2, 2.6],
+    "phoneticFocus": ["vowel-initial", "nasals"]
+  },
+  {
+    "id": "l1-around",
+    "level": 1,
+    "title": "Things around you",
+    "blurb": "Say each one, then let the room go quiet again.",
+    "text": "Window. Mirror. Linen. Marrow. Winter. Ruler. Yarn. Noon. Rely. Meaning.",
+    "targetPaceRange": [1.2, 2.6],
+    "phoneticFocus": ["sonorant-initial"]
+  },
+
+  {
+    "id": "l2-everyday",
+    "level": 2,
+    "title": "Everyday phrases",
+    "blurb": "Three to five words. The comma is a real pause, not a suggestion.",
+    "text": "In the morning, | on my way, | around the corner, | near the water, | all the way home, | one more minute, | later on, | almost there.",
+    "targetPaceRange": [1.8, 3.2],
+    "phoneticFocus": ["sonorant-initial"]
+  },
+  {
+    "id": "l2-weather",
+    "level": 2,
+    "title": "Weather and light",
+    "blurb": "Short phrases with soft beginnings.",
+    "text": "A warm morning, | rain on the roof, | low winter light, | wind in the leaves, | mist over the water, | a long yellow evening, | one clear hour.",
+    "targetPaceRange": [1.8, 3.2],
+    "phoneticFocus": ["sonorant-initial", "liquids"]
+  },
+  {
+    "id": "l2-small",
+    "level": 2,
+    "title": "Small requests",
+    "blurb": "The phrases you actually use out loud.",
+    "text": "One moment, please. | Never mind. | On my way now. | All right, then. | Room for one more. | Any minute now. | Whenever you're ready.",
+    "targetPaceRange": [1.8, 3.2],
+    "phoneticFocus": ["sonorant-initial"]
+  },
+
+  {
+    "id": "l3-window",
+    "level": 3,
+    "title": "The window seat",
+    "blurb": "Full sentences, gentle vocabulary. One breath each.",
+    "text": "The window was open all morning. | A slow wind moved the yellow curtain. | Rain arrived around noon and stayed for an hour. | Someone was singing in the room below. | Nothing needed to be answered right away.",
+    "targetPaceRange": [2.4, 3.8],
+    "phoneticFocus": ["mixed", "low-plosive"]
+  },
+  {
+    "id": "l3-walk",
+    "level": 3,
+    "title": "A slow walk",
+    "blurb": "Simple sentences. Let each one land before the next.",
+    "text": "I left the house a little after seven. | The lane was wet and mostly empty. | I walked as far as the river and rested there. | An old man was feeding the swans. | I was home again before the rain arrived.",
+    "targetPaceRange": [2.4, 3.8],
+    "phoneticFocus": ["mixed"]
+  },
+  {
+    "id": "l3-evening",
+    "level": 3,
+    "title": "Evening in",
+    "blurb": "Everyday sentences with easy onsets.",
+    "text": "Dinner was on the table by six. | We were all a little worn out. | My sister told a long story about her new job. | No one hurried her along. | The evening ended earlier than usual.",
+    "targetPaceRange": [2.4, 3.8],
+    "phoneticFocus": ["mixed"]
+  },
+
+  {
+    "id": "l4-harbour",
+    "level": 4,
+    "title": "The harbour in October",
+    "blurb": "Paragraph reading, mixed phonetics. Breathe at the marks.",
+    "text": "The harbour is at its best in October, | when the summer crowds have gone home and the water settles into a flat, metallic grey. | Fishing boats come in around four, | riding low, | and the whole quay smells of salt and diesel. | Someone is always mending a net. | The light goes early now, | so the lamps along the wall come on while the last boats are still unloading, | and the town turns quiet in a way it never does in July.",
+    "targetPaceRange": [2.8, 4.4],
+    "phoneticFocus": ["mixed"]
+  },
+  {
+    "id": "l4-library",
+    "level": 4,
+    "title": "The reading room",
+    "blurb": "A longer read. The commas are where you get your air back.",
+    "text": "The reading room on the second floor has not changed in forty years. | There are long oak tables, | green lamps that hum faintly, | and a floor that gives away every footstep. | People come here to work on things that take a long time. | Nobody explains themselves. | You sign the book at the door, | choose a seat, | and stay as long as you need to, | and when you leave, | somebody else takes the chair while it is still warm.",
+    "targetPaceRange": [2.8, 4.4],
+    "phoneticFocus": ["mixed"]
+  },
+  {
+    "id": "l4-train",
+    "level": 4,
+    "title": "The last train",
+    "blurb": "Narrative paragraph with natural breath structure.",
+    "text": "The last train south leaves at eleven minutes past midnight, | and it is never full. | A few people are coming off late shifts. | One or two are asleep before the doors close. | The carriage lights are too bright for the hour, | and the windows show you mostly your own reflection. | For forty minutes there is nothing to do and nowhere to be, | which is either restful or unbearable, | depending entirely on the kind of day you have had.",
+    "targetPaceRange": [2.8, 4.4],
+    "phoneticFocus": ["mixed"]
+  },
+
+  {
+    "id": "l5-market",
+    "level": 5,
+    "title": "Market day",
+    "blurb": "Loaded with p, b, t, d, k and g. Slow down and start each one gently.",
+    "text": "Big baskets of pears and potatoes get packed up before dawn. | The baker puts out plain bread, | dark bread, | poppy bread, | and a tray of pastries kept back for regulars. | Two boys drag a crate of apples past the gate. | Somebody drops a bag of dried beans, | and the pigeons get to it before anybody can pick it back up.",
+    "targetPaceRange": [2.4, 3.8],
+    "phoneticFocus": ["plosives", "initial-p", "initial-b"]
+  },
+  {
+    "id": "l5-kitchen",
+    "level": 5,
+    "title": "The kitchen at dawn",
+    "blurb": "Hard consonants throughout. Ease into every beginning.",
+    "text": "Put the kettle down and get the cupboard open. | Butter, | pepper, | a packet of dates, | two cracked bowls. | The kitchen door sticks, | so you kick it, | and the dog barks back from the garden. | Coffee, | toast, | a quick decision about the day, | and everybody keeps their opinions to themselves until the pot is empty.",
+    "targetPaceRange": [2.4, 3.8],
+    "phoneticFocus": ["plosives", "initial-k", "initial-p"]
+  },
+  {
+    "id": "l5-tools",
+    "level": 5,
+    "title": "In the workshop",
+    "blurb": "Plosive clusters and stop-heavy words. Take the pauses you need.",
+    "text": "The bench is a proper disaster. | Drill bits, | bent brackets, | a bucket of copper pipe, | and a tin of tacks tipped out beside the door. | Dad kept it tidy. | I do not. | But the good tools are all here, | and everything still works, | which counts for more than a clean table top.",
+    "targetPaceRange": [2.4, 3.8],
+    "phoneticFocus": ["plosives", "clusters"]
+  },
+
+  {
+    "id": "l6-morning",
+    "level": 6,
+    "title": "Describe your morning",
+    "blurb": "No script. Talk for a minute or two about how today started.",
+    "text": "Describe your morning. What happened first, what happened next, and how it went.",
+    "targetPaceRange": [2.4, 4.4],
+    "isUnscripted": true
+  },
+  {
+    "id": "l6-place",
+    "level": 6,
+    "title": "A place you know well",
+    "blurb": "No script. Describe somewhere you could walk through with your eyes shut.",
+    "text": "Describe a place you know well. What it looks like, what it sounds like, and why you know it so well.",
+    "targetPaceRange": [2.4, 4.4],
+    "isUnscripted": true
+  },
+  {
+    "id": "l6-explain",
+    "level": 6,
+    "title": "Explain something you're good at",
+    "blurb": "No script. Teach it to someone who has never done it.",
+    "text": "Explain something you are good at to someone who has never tried it. Start at the beginning.",
+    "targetPaceRange": [2.4, 4.4],
+    "isUnscripted": true
+  }
+]
